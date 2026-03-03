@@ -1,0 +1,53 @@
+classDiagram
+    class Orchestrator {
+        +initialize()
+        +register_model()
+        +route_task()
+        +monitor_resources()
+        +manage_context()
+    }
+
+    class ModelRegistry {
+        +available_models: Dict
+        +model_status: Dict
+        +register(model)
+        +unregister(model)
+        +get_model(task_type)
+    }
+
+    class TaskRouter {
+        +task_queue: Queue
+        +route_map: Dict
+        +route_task(task)
+        +get_optimal_model(task)
+        +handle_fallback()
+    }
+
+    class ResourceMonitor {
+        +cpu_usage: float
+        +gpu_usage: float
+        +memory_usage: float
+        +update_metrics()
+        +can_handle_task(model, task)
+    }
+
+    class ContextManager {
+        +global_context: Dict
+        +model_contexts: Dict
+        +update_context(model, context)
+        +get_context(model)
+        +sync_contexts()
+    }
+
+    class StateCoordinator {
+        +model_states: Dict
+        +update_state(model, state)
+        +get_system_state()
+        +handle_state_transition()
+    }
+
+    Orchestrator --> ModelRegistry
+    Orchestrator --> TaskRouter
+    Orchestrator --> ResourceMonitor
+    Orchestrator --> ContextManager
+    Orchestrator --> StateCoordinator
